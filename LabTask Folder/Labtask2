@@ -1,0 +1,92 @@
+import java.util.Scanner;
+
+public class StudentGradeManagementSystem {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        int sections = 2;
+        int studentsPerSection = 3;
+        int subjectsPerStudent = 3;
+        String[] subjects = {"Java", "Database", "Networking"};
+
+        double[][][] grades = new double[sections][studentsPerSection][subjectsPerStudent];
+
+        System.out.println("=== ENTER STUDENT GRADES ===");
+        for (int sec = 0; sec < sections; sec++) {
+            System.out.println();
+            System.out.println("--- Section " + (sec + 1) + " ---");
+            for (int stu = 0; stu < studentsPerSection; stu++) {
+                System.out.println("Student " + (stu + 1) + ":");
+                for (int sub = 0; sub < subjectsPerStudent; sub++) {
+                    double grade;
+                    while (true) {
+                        System.out.print("  Enter " + subjects[sub] + " grade (0 - 100): ");
+                        if (scanner.hasNextDouble()) {
+                            grade = scanner.nextDouble();
+                            if (grade >= 0 && grade <= 100) {
+                                break;
+                            } else {
+                                System.out.println("  Invalid input. Grade must be between 0 and 100.");
+                            }
+                        } else {
+                            System.out.println("  Invalid input. Please enter a numeric grade.");
+                            scanner.next();
+                        }
+                    }
+                    grades[sec][stu][sub] = grade;
+                }
+            }
+        }
+
+        System.out.println();
+        System.out.println("==========================================");
+        System.out.println("           ALL RECORDED GRADES            ");
+        System.out.println("==========================================");
+        for (int sec = 0; sec < sections; sec++) {
+            System.out.println();
+            System.out.println("Section " + (sec + 1) + ":");
+            for (int stu = 0; stu < studentsPerSection; stu++) {
+                System.out.print("  Student " + (stu + 1) + " -> ");
+                for (int sub = 0; sub < subjectsPerStudent; sub++) {
+                    System.out.printf("%s: %.2f", subjects[sub], grades[sec][stu][sub]);
+                    if (sub < subjectsPerStudent - 1) {
+                        System.out.print(" | ");
+                    }
+                }
+                System.out.println();
+            }
+        }
+
+        System.out.println();
+        System.out.println("==========================================");
+        System.out.println("       AVERAGE GRADES (STUDENT & SECTION)   ");
+        System.out.println("==========================================");
+
+        for (int sec = 0; sec < sections; sec++) {
+            double sectionTotal = 0.0;
+            int sectionGradeCount = 0;
+
+            System.out.println();
+            System.out.println("--- Section " + (sec + 1) + " ---");
+            for (int stu = 0; stu < studentsPerSection; stu++) {
+                double studentSum = 0.0;
+                for (int sub = 0; sub < subjectsPerStudent; sub++) {
+                    studentSum += grades[sec][stu][sub];
+                    sectionTotal += grades[sec][stu][sub];
+                    sectionGradeCount++;
+                }
+                double studentAverage = studentSum / subjectsPerStudent;
+                System.out.printf("  Student %d Average: %.2f", (stu + 1), studentAverage);
+                System.out.println();
+            }
+
+            double sectionAverage = sectionTotal / sectionGradeCount;
+            System.out.printf("=> Section %d Overall Average: %.2f", (sec + 1), sectionAverage);
+            System.out.println();
+        }
+
+        scanner.close();
+    }
+}
+```[cite: 1]
