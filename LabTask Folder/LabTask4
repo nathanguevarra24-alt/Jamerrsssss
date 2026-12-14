@@ -1,0 +1,49 @@
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Labtask4 {
+       public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        try {
+            System.out.print("Enter Start Number : ");
+            int start = scanner.nextInt();
+
+            System.out.print("Enter Ending Number: ");
+            int end = scanner.nextInt();
+
+            if (!isTwoDigitNumber(start) || !isTwoDigitNumber(end)) {
+                throw new IllegalArgumentException("Only 2 digits numbers are allowed!!!");
+            }
+
+            if (start > end) {
+                throw new IllegalArgumentException("Start number must not be greater than ending number.");
+            }
+
+            int sum = addRangeOfNumbers(start, end);
+            System.out.println("The sum of the numbers between " + start + " and " + end + " is: " + sum);
+
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input! Please enter valid integer numbers.");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        } finally {
+            scanner.close();
+        }
+    }
+
+        public static int addRangeOfNumbers(int start, int end) {
+        if (start > end) {
+            return 0;
+        }
+        if (start == end) {
+            return start;
+        }
+        return start + addRangeOfNumbers(start + 1, end);
+    }
+       private static boolean isTwoDigitNumber(int number) {
+        int absVal = Math.abs(number);
+        return absVal >= 10 && absVal <= 99;
+    }
+
+}
