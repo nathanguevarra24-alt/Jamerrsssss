@@ -1,0 +1,75 @@
+import java.util.Scanner;
+
+public class Labtask1 {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int size = 3;
+        int[][] matrix = new int[size][size];
+        char choice;
+
+        do {
+            System.out.println("Input 9 elements:");
+            for (int row = 0; row < size; row++) {
+                for (int col = 0; col < size; col++) {
+                    matrix[row][col] = scanner.nextInt();
+                }
+            }
+
+            int[] rowSums = new int[size];
+            int[] colSums = new int[size];
+            int diag1Sum = 0;
+            int diag2Sum = 0;
+
+            for (int row = 0; row < size; row++) {
+                for (int col = 0; col < size; col++) {
+                    rowSums[row] += matrix[row][col];
+                    colSums[col] += matrix[row][col];
+                    if (row == col) {
+                        diag1Sum += matrix[row][col];
+                    }
+                    if (row + col == size - 1) {
+                        diag2Sum += matrix[row][col];
+                    }
+                }
+            }
+
+            System.out.println();
+            System.out.println("Here are the Numbers and the required outputs:");
+            System.out.println();
+            System.out.printf("%28s", "Row Sum");
+            System.out.println();
+            System.out.println();
+
+            for (int row = 0; row < size; row++) {
+                System.out.printf("%12s", "");
+                for (int col = 0; col < size; col++) {
+                    System.out.printf("%-6d", matrix[row][col]);
+                }
+                System.out.printf("%8d", rowSums[row]);
+                System.out.println();
+            }
+
+            System.out.println();
+            System.out.printf("%-12s", "Column sum:");
+            for (int col = 0; col < size; col++) {
+                System.out.printf("%-6d", colSums[col]);
+            }
+            System.out.println();
+
+            System.out.printf("%-12s%-6d", "Diagonal sum 1:", diag1Sum);
+            System.out.println();
+
+            System.out.printf("%-12s%-6d", "Diagonal Sum 2:", diag2Sum);
+            System.out.println();
+
+            System.out.println();
+            System.out.print("Do you want to try another input? (y/n): ");
+            choice = scanner.next().charAt(0);
+            System.out.println();
+
+        } while (choice == 'y' || choice == 'Y');
+
+        scanner.close();
+    }
+}
