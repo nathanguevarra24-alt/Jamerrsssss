@@ -1,0 +1,117 @@
+import java.util.Scanner;
+
+public class StudentGradeMan {
+    public static void main(String[] args) {
+      Scanner input = new Scanner(System.in);
+
+      //Input Student Info
+
+      System.out.print("Student Number            :");
+      String number = input.nextLine();
+
+      System.out.print("Student Name              :");
+      String name = input.nextLine();
+
+      System.out.print("Course                    :");
+      String course = input.nextLine();
+
+      System.out.print("Year Level                :");
+      String level = input.nextLine();
+
+      System.out.println("---------------------------------------------");
+
+      //Input Student Grades
+
+      System.out.println("Enter Grades");
+      System.out.print("Grade 1                   :");
+      double one = input.nextDouble();
+      System.out.print("Grade 2                   :");
+      double two = input.nextDouble();
+      System.out.print("Grade 3                   :");
+      double three = input.nextDouble();
+
+      System.out.println("---------------------------------------------");
+      System.out.print("Display Letter Grade or Numeric Grade[N][L]? ");
+      char display = input.next().toUpperCase().charAt(0);
+      System.out.println(" ");
+      System.out.println("---------------------------------------------");
+
+      studInfo(number, name, course, level);
+
+      System.out.println("---------------------------------------------");
+      double avg = average(one, two, three);
+      System.out.printf("Average Is               :%.2f%n", avg);
+
+     String equiv = getEquiv(avg, display);
+
+     if (display == 'L') {
+      System.out.println("Letter Grade is          :" + equiv);
+     }
+     else if (display == 'N') {
+      System.out.println("Numeric Grade is         :" + equiv);
+     }
+
+     if (avg >= 61) {
+      System.out.println("Remarks                  :Passed");
+     }
+     else {
+      System.out.println("Remarks                  :Failed");
+     }
+     System.out.println("---------------------------------------------");
+    }
+
+    public static void studInfo(String number, String name, String course, String level) {
+    System.out.println("Student Details          :" + number + " " + course + " " + level);
+    System.out.println("Full Name                :" + name);
+    }
+
+    public static String getEquiv(double avg, char display) {
+
+      switch (display) {
+        case 'L':
+        if (avg >= 90) {
+          return "A";
+        }
+        else if (avg >= 83) {
+          return "B";
+        }
+        else if (avg >= 75) {
+          return "C";
+        }
+        else if (avg >= 60) {
+          return "D";
+        }
+        else if (avg <= 60) {
+          return "F";
+        }
+
+        case 'N':
+           if (avg >= 96) {
+          return "4.00";
+        }
+        else if (avg >= 90) {
+          return "3.50";
+        }
+        else if (avg >= 84) {
+          return "3.00";
+        }
+        else if (avg >= 77) {
+          return "2.50";
+        }
+        else if (avg >= 70) {
+          return "2.00";
+        }
+        else if (avg <= 69) {
+          return "1.00";
+        }
+        default:
+        return "Invalid Choice";
+        
+      }
+    }
+    public static double average(double one, double two, double three) {
+      double average = (one + two + three) / 3;
+      return average;
+    }
+
+    }
