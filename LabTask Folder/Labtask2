@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class StudentGradeManagementSystem {
+public class Labtask2 {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
